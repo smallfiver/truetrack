@@ -156,7 +156,7 @@ export function CriarTagWizard({ aberto, onFechar, produtoInicial }: { aberto: b
       const atual = await fetchAuthJson<Cfg>(`/api/products/config?product_id=${encodeURIComponent(produto)}`);
       setCfg(atual);
       const criado = atual.config.webhooks.find((x) => x.id === w.id);
-      setUrlCriada(criado?.chave ? `https://track.seudominio.com/webhook/${plat}/${criado.chave}` : atual.urls.find((u) => u.plataforma === plat)?.url || '');
+      setUrlCriada(criado?.chave ? `${process.env.NEXT_PUBLIC_TRACKING_WORKER_URL || 'https://track.seudominio.com'}/webhook/${plat}/${criado.chave}` : atual.urls.find((u) => u.plataforma === plat)?.url || '');
     } catch (e) { setErro(String((e as Error)?.message || e)); } finally { setOcupado(false); }
   };
 

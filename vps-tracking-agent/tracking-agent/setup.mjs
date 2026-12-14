@@ -287,6 +287,7 @@ async function main() {
 ${chalk.bold('Perfil')}             ${profile?.name || profileId}
 ${chalk.bold('Container GTM')}      ${containerId}
 ${chalk.bold('Banco D1')}           ${database.name} (${database.uuid})
+${chalk.bold('Segredo GA4')}        ${ga4?.secret || '-'}  (GA4_API_SECRET do painel)
 ${chalk.bold('Worker')}             ${workerUrl}${customUrl ? chalk.green('  ← dominio proprio') : ''}
 
 ${chalk.bold('Endpoints')}

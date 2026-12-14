@@ -9,7 +9,7 @@ const TIPOS = ['link', 'arquivo', 'chave'] as const;
 
 async function baseWorker() {
   const r = await d1Query("SELECT value FROM kv_config WHERE key = 'WORKER_URL'");
-  return String(r[0]?.value || 'https://track.seudominio.com').replace(/\/+$/, '');
+  return String(r[0]?.value || (process.env.TRACKING_WORKER_URL || 'https://track.seudominio.com')).replace(/\/+$/, '');
 }
 
 export async function GET(request: NextRequest) {

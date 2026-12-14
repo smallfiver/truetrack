@@ -235,7 +235,7 @@ const NOME: Record<string, string> = {
 };
 export const nome = (p: string) => NOME[p] || p;
 /** URL do webhook próprio de um produto: com a chave dele (autentica e identifica o produto); sem chave (antigo), a URL geral. */
-export const urlWebhookProduto = (w: WebhookProduto, urlGeral: string) => (w.chave ? `https://track.seudominio.com/webhook/${w.plataforma}/${w.chave}` : urlGeral);
+export const urlWebhookProduto = (w: WebhookProduto, urlGeral: string) => (w.chave ? `${process.env.NEXT_PUBLIC_TRACKING_WORKER_URL || 'https://track.seudominio.com'}/webhook/${w.plataforma}/${w.chave}` : urlGeral);
 const COR: Record<string, string> = { upfiy: 'bg-[#005AE3] !text-white', kirvano: 'bg-emerald-500', kiwify: 'bg-lime-500', hotmart: 'bg-orange-500', perfectpay: 'bg-sky-500', payt: 'bg-violet-500', eduzz: 'bg-amber-500', braip: 'bg-blue-500', monetizze: 'bg-indigo-500', cartpanda: 'bg-rose-500', stripe: 'bg-purple-500', whop: 'bg-fuchsia-500', pag3b: 'bg-teal-600' };
 // Ícone oficial de cada plataforma (favicon/apple-touch-icon do site dela, baixado em 09/11/2026) em public/images/plataformas.
 // Plataforma sem arquivo (ou imagem que não carrega) volta para as iniciais coloridas.

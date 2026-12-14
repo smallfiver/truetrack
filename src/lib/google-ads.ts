@@ -7,13 +7,15 @@ const API_BASE = 'https://googleads.googleapis.com/v17';
 // Estas são as ÚNICAS URLs autorizadas no Google Cloud Console. O redirect_uri
 // enviado ao Google TEM de ser byte a byte idêntico a uma destas — caso
 // contrário o Google retorna "Erro 400: redirect_uri_mismatch".
-export const ALLOWED_GOOGLE_REDIRECT_URIS = [
+// O domínio do painel vem do .env (GOOGLE_REDIRECT_URI / NEXT_PUBLIC_GOOGLE_REDIRECT_URI).
+export const ALLOWED_GOOGLE_REDIRECT_URIS: readonly string[] = [
   'http://localhost:3000/api/auth/google/callback',
-  'https://seudominio.com/api/auth/google/callback',
-  'https://www.seudominio.com/api/auth/google/callback',
-] as const;
+  process.env.GOOGLE_REDIRECT_URI,
+  process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI,
+].filter((u): u is string => !!u);
 
-const CANONICAL_GOOGLE_REDIRECT_URI = 'https://www.seudominio.com/api/auth/google/callback';
+const CANONICAL_GOOGLE_REDIRECT_URI =
+  process.env.GOOGLE_REDIRECT_URI ?? process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI ?? 'http://localhost:3000/api/auth/google/callback';
 
 // Deriva o redirect_uri a partir do host da requisição (com/sem www, localhost)
 // e o valida contra a allowlist. Nunca devolve um valor fora da lista.

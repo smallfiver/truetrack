@@ -92,7 +92,7 @@ export async function GET(request: NextRequest) {
     ]);
 
     const kvMap = new Map(kv.map((r) => [String(r.key), String(r.value || '')]));
-    const base = (kvMap.get('WORKER_URL') || 'https://track.seudominio.com').replace(/\/+$/, '');
+    const base = (kvMap.get('WORKER_URL') || (process.env.TRACKING_WORKER_URL || 'https://track.seudominio.com')).replace(/\/+$/, '');
     const tipoMap = new Map(tipos30.map((r) => [String(r.p), Number(r.tipos) || 0]));
     const platMap = new Map(porPlataforma.map((r) => [String(r.p), r]));
 

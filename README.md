@@ -18,6 +18,10 @@ Painel de rastreio de vendas e gestão de tráfego. Ele junta as vendas dos chec
 
 ## Passo a passo
 
+> **Guia completo, com todas as APIs: [`INSTALACAO.md`](INSTALACAO.md).** Com o Claude Code aberto nesta pasta, digite `/instalar` para ser guiado etapa por etapa.
+
+Resumo:
+
 1. **Clonar e instalar**
    ```bash
    git clone <url-deste-repo> truetrack && cd truetrack
@@ -38,7 +42,7 @@ Painel de rastreio de vendas e gestão de tráfego. Ele junta as vendas dos chec
    - Aponte `track.seudominio.com` para o Worker (*Workers → seu worker → Domains*).
 4. **Google Ads**
    - Na MCC: *Ferramentas → Central de API* → peça o **developer token** (nível Basic para produção).
-   - No Google Cloud: crie um OAuth Client tipo *Aplicativo da Web*, ative a **Google Ads API** e cadastre o redirect `https://painel.seudominio.com/api/google-ads/callback`.
+   - No Google Cloud: crie um OAuth Client tipo *Aplicativo da Web*, ative a **Google Ads API** e cadastre o redirect `https://painel.seudominio.com/api/auth/google/callback`.
    - Preencha `GOOGLE_ADS_*` e `GOOGLE_*`.
 5. **Segredos do app**: gere `SESSION_SECRET` e `NEXTAUTH_SECRET` com `openssl rand -hex 32`.
 6. **Rodar local**: `npm run dev` → http://localhost:3000. Crie seu usuário e depois coloque `ALLOW_REGISTRATION=false`.

@@ -18,7 +18,7 @@ type Chave = keyof typeof CHAVES;
 
 async function workerUrl() {
   const row = await d1Query("SELECT value FROM kv_config WHERE key = 'WORKER_URL'");
-  return String(row[0]?.value || 'https://track.seudominio.com').replace(/\/+$/, '');
+  return String(row[0]?.value || (process.env.TRACKING_WORKER_URL || 'https://track.seudominio.com')).replace(/\/+$/, '');
 }
 
 export async function GET(request: NextRequest) {

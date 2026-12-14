@@ -41,6 +41,8 @@ export async function deployWorker({
     { type: 'plain_text', name: 'TRACK_PAGE_VIEWS', text: trackPageViews ? 'true' : 'false' },
     { type: 'plain_text', name: 'TRACK_ENGAGEMENT', text: trackEngagement ? 'true' : 'false' }
   ];
+  // Endereço público do Worker (links de acesso, páginas legais): vem do domínio de rastreamento do .env.
+  if (process.env.TRACKING_DOMAIN) bindings.push({ type: 'plain_text', name: 'PUBLIC_ORIGIN', text: `https://${process.env.TRACKING_DOMAIN.replace(/^https?:\/\//, '')}` });
 
   // Listas de produtos que classificam a etapa do funil (order bump/upsell/downsell).
   // Vao como texto: nao sao segredo, e o Worker le direto do binding.

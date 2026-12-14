@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
  * (tabela `purchases`) é o Worker de rastreamento em https://track.seudominio.com.
  * O TrueTrack não grava nada aqui — receber aqui também duplicaria as vendas.
  */
-const WORKER_BASE = 'https://track.seudominio.com';
+const WORKER_BASE = (process.env.TRACKING_WORKER_URL || 'https://track.seudominio.com');
 
 async function gone(params: Promise<{ platform: string }>) {
   const { platform } = await params;

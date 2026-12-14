@@ -5,7 +5,7 @@ import { d1Query } from '@/lib/d1';
 // com ?wtoken=. INBOUND_WEBHOOK_TOKEN_PENDENTE é o token já gerado mas ainda não
 // ativado: a URL já sai com ele para você atualizar as plataformas ANTES de ativar
 // (senão as vendas param de entrar no intervalo).
-export const WORKER_BASE = 'https://track.seudominio.com';
+export const WORKER_BASE = (process.env.TRACKING_WORKER_URL || 'https://track.seudominio.com');
 
 let cache: { at: number; token: string | null; pendente: boolean } | null = null;
 
