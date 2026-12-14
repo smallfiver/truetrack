@@ -3,6 +3,8 @@
 Guia do zero, na ordem. Cada etapa termina com **Conferir**: só siga quando ela passar.
 Atalho: abra o Claude Code nesta pasta e digite `/instalar` — ele te guia etapa por etapa.
 
+Como conseguir cada chave e API (onde clicar, o que copiar, o que fazer se travar): veja [APIS.md](APIS.md).
+
 Use estes nomes no guia (troque pelo seu domínio):
 - Painel: `painel.SEUDOMINIO.com`
 - Rastreio: `track.SEUDOMINIO.com`

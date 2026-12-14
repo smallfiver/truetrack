@@ -18,7 +18,7 @@ Painel de rastreio de vendas e gestão de tráfego. Ele junta as vendas dos chec
 
 ## Passo a passo
 
-> **Guia completo, com todas as APIs: [`INSTALACAO.md`](INSTALACAO.md).** Com o Claude Code aberto nesta pasta, digite `/instalar` para ser guiado etapa por etapa.
+> **Ordem da instalação: [`INSTALACAO.md`](INSTALACAO.md). Como conseguir cada chave e API: [`APIS.md`](APIS.md).** Com o Claude Code aberto nesta pasta, digite `/instalar` para ser guiado etapa por etapa.
 
 Resumo:
 
