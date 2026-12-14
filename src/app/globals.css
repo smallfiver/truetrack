@@ -1,0 +1,483 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* TrueTrack Design Tokens */
+  --color-brand-primary: #005AE3;
+  --color-brand-primary-hover: #004BC0;
+  --color-brand-primary-muted: rgba(0, 90, 227, 0.12);
+
+  --color-bg-base: #161D31;
+  --color-bg-surface: #283046;
+  --color-bg-elevated: #343D55;
+  --color-bg-card: #283046;
+  --color-bg-input: #1E263B;
+
+  --color-border: #3B4253;
+  --color-border-active: #404656;
+
+  --color-text-primary: #D0D2D6;
+  --color-text-secondary: #B4B7BD;
+  --color-text-muted: #676D7D;
+
+  --color-success: #28C76F;
+  --color-warning: #FF9F43;
+  --color-error: #EA5455;
+  --color-info: #005AE3;
+
+  --color-chart-1: #E4E6EB;
+  --color-chart-2: #3B82F6;
+  --color-chart-3: #F59E0B;
+  --color-chart-4: #8B5CF6;
+  --color-chart-5: #EC4899;
+
+  --font-sans: var(--font-app), 'Figtree', system-ui, sans-serif;
+
+  /* Escala cinza-azulada (padrão Utmify/Vuexy escuro). Sobrescreve o zinc do Tailwind em todo o painel. */
+  --color-zinc-50: #eef0f4;
+  --color-zinc-100: #d0d2d6;
+  --color-zinc-200: #c4c6cc;
+  --color-zinc-300: #b4b7bd;
+  --color-zinc-400: #9a9eaa;
+  --color-zinc-500: #7c8191;
+  --color-zinc-600: #5e6476;
+  --color-zinc-700: #404656;
+  --color-zinc-800: #343d55;
+  --color-zinc-900: #283046;
+  --color-zinc-950: #161d31;
+  --font-mono: 'Fira Code', monospace;
+
+  /* Raios da UTMify (Vuexy, base 14px): botão/campo/menu .358rem = 5px, cartão .428rem = 6px. */
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+}
+
+/* ─── Theme variables ─────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg-base: #161D31;
+  --bg-surface: #283046;
+  --bg-elevated: #343D55;
+  --bg-input: #1E263B;
+  --border: #3B4253;
+  --border-hover: rgba(255,255,255,0.15);
+  --text-primary: #D0D2D6;
+  --text-secondary: #B4B7BD;
+  --text-muted: #676D7D;
+  --scrollbar-track: #161D31;
+  --scrollbar-thumb: #404656;
+  --scrollbar-thumb-hover: #5E6476;
+}
+
+[data-theme="light"] {
+  --bg-base: #E4E6EB;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #ECEAE4;
+  --bg-input: #FFFFFF;
+  --border: rgba(0,0,0,0.08);
+  --border-hover: rgba(0,0,0,0.16);
+  --text-primary: #161D31;
+  --text-secondary: #52525B;
+  --text-muted: #A1A1AA;
+  --scrollbar-track: #ECEAE4;
+  --scrollbar-thumb: #D4D4D8;
+  --scrollbar-thumb-hover: #A1A1AA;
+}
+
+/* Smooth theme transition */
+html {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-app), 'Figtree', system-ui, -apple-system, sans-serif;
+  /* UTMify: html 14px, line-height 1.45, letter-spacing .01rem */
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ─── Modo claro ───────────────────────────────────────────────────────────── */
+/* O painel usa cores fixas nas classes (bg-[#283046], text-zinc-100…). No modo claro
+   cada uma é remapeada aqui: fundo off-white, cartões brancos, texto grafite. */
+
+[data-theme="light"] body { background-color: #E4E6EB; color: #161D31; }
+[data-theme="light"] aside { background-color: #FFFFFF !important; border-right-color: rgba(0,0,0,0.08) !important; }
+[data-theme="light"] header { background-color: #FFFFFF !important; border-bottom-color: rgba(0,0,0,0.08) !important; }
+[data-theme="light"] main { background-color: #E4E6EB !important; }
+
+/* Superfícies */
+[data-theme="light"] [class~="bg-[#161D31]"],
+[data-theme="light"] [class^="bg-[#161D31]/"],
+[data-theme="light"] [class*=" bg-[#161D31]/"],
+[data-theme="light"] [class~="bg-[#1E263B]"],
+[data-theme="light"] [class^="bg-[#1E263B]/"],
+[data-theme="light"] [class*=" bg-[#1E263B]/"] { background-color: #E4E6EB; }
+[data-theme="light"] [class~="bg-[#283046]"],
+[data-theme="light"] [class^="bg-[#283046]/"],
+[data-theme="light"] [class*=" bg-[#283046]/"] { background-color: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
+[data-theme="light"] [class~="bg-[#343D55]"],
+[data-theme="light"] [class^="bg-[#343D55]/"],
+[data-theme="light"] [class*=" bg-[#343D55]/"],
+[data-theme="light"] [class~="bg-zinc-800"],
+[data-theme="light"] [class~="bg-zinc-900"],
+[data-theme="light"] [class^="bg-zinc-800/"],
+[data-theme="light"] [class*=" bg-zinc-800/"],
+[data-theme="light"] [class^="bg-zinc-900/"],
+[data-theme="light"] [class*=" bg-zinc-900/"] { background-color: #ECEAE4; }
+[data-theme="light"] [class^="bg-white/"],
+[data-theme="light"] [class*=" bg-white/"],
+[data-theme="light"] [class*=" bg-white/["],
+[data-theme="light"] [class^="bg-white/["] { background-color: rgba(24,24,27,0.04); }
+[data-theme="light"] [class^="bg-[#E4E6EB]/"],
+[data-theme="light"] [class*=" bg-[#E4E6EB]/"] { background-color: rgba(24,24,27,0.07); }
+[data-theme="light"] :not(.fixed)[class*=" bg-black/"] { background-color: rgba(24,24,27,0.04); }
+
+/* Texto */
+[data-theme="light"] [class~="text-zinc-50"],
+[data-theme="light"] [class~="text-zinc-100"],
+[data-theme="light"] [class~="text-zinc-200"],
+[data-theme="light"] [class~="text-[#E4E6EB]"],
+[data-theme="light"] [class^="text-[#E4E6EB]/"],
+[data-theme="light"] [class*=" text-[#E4E6EB]/"],
+[data-theme="light"] [class~="text-white"]:not([class*="bg-[#005AE3]"]):not([class*="bg-red-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]) { color: #161D31; }
+[data-theme="light"] [class~="text-zinc-300"] { color: #3F3F46; }
+[data-theme="light"] [class~="text-zinc-400"] { color: #52525B; }
+[data-theme="light"] [class~="text-zinc-500"] { color: #71717A; }
+[data-theme="light"] [class~="text-zinc-600"] { color: #A1A1AA; }
+[data-theme="light"] [class*="bg-[#005AE3]"] [class~="text-white"] { color: #FFFFFF; }
+
+/* Cores com significado: escurecidas para dar leitura no fundo claro */
+[data-theme="light"] [class~="text-[#28C76F]"],
+[data-theme="light"] [class~="text-emerald-300"],
+[data-theme="light"] [class~="text-emerald-400"],
+[data-theme="light"] [class~="text-green-400"] { color: #047857; }
+[data-theme="light"] [class~="text-red-300"],
+[data-theme="light"] [class~="text-red-400"],
+[data-theme="light"] [class~="text-rose-300"],
+[data-theme="light"] [class~="text-rose-400"] { color: #DC2626; }
+[data-theme="light"] [class~="text-amber-200"],
+[data-theme="light"] [class~="text-amber-300"],
+[data-theme="light"] [class~="text-amber-400"],
+[data-theme="light"] [class~="text-yellow-300"],
+[data-theme="light"] [class~="text-yellow-400"] { color: #B45309; }
+[data-theme="light"] [class~="text-blue-300"],
+[data-theme="light"] [class~="text-blue-400"],
+[data-theme="light"] [class~="text-sky-300"],
+[data-theme="light"] [class~="text-sky-400"] { color: #1D4ED8; }
+[data-theme="light"] [class~="text-violet-300"],
+[data-theme="light"] [class~="text-violet-400"],
+[data-theme="light"] [class~="text-purple-300"],
+[data-theme="light"] [class~="text-purple-400"] { color: #6D28D9; }
+
+/* Bordas e divisórias */
+[data-theme="light"] [class*="border-white/"],
+[data-theme="light"] [class*="divide-white/"] > * { border-color: rgba(0,0,0,0.09); }
+[data-theme="light"] [class*=" border-[#E4E6EB]"],
+[data-theme="light"] [class^="border-[#E4E6EB]"] { border-color: rgba(24,24,27,0.3); }
+
+/* Tabelas */
+[data-theme="light"] table { background-color: #FFFFFF; }
+[data-theme="light"] thead tr { background-color: #E4E6EB !important; }
+[data-theme="light"] tr:hover td { background-color: rgba(0,0,0,0.02) !important; }
+
+[data-theme="light"] .card-hover:hover { box-shadow: 0 0 0 1px rgba(0, 90, 227,0.3), 0 4px 16px rgba(0,0,0,0.07) !important; }
+
+/* Campos */
+[data-theme="light"] input[type="search"],
+[data-theme="light"] input[type="text"],
+[data-theme="light"] input[type="email"],
+[data-theme="light"] input[type="password"],
+[data-theme="light"] input[type="number"],
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+  background-color: #FFFFFF !important;
+  color: #161D31 !important;
+  border-color: rgba(0,0,0,0.14) !important;
+}
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder { color: #A1A1AA !important; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track, #161D31);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #334155);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #475569);
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 90, 227, 0.35);
+  color: #FFFFFF;
+}
+
+/* Focus ring (UTMify: brilho azul .25rem rgba(0,90,227,.25)) */
+:focus-visible {
+  outline: 2px solid rgba(0, 90, 227, 0.6);
+  outline-offset: 1px;
+}
+
+/* Cabeçalho/rodapé de tabela no padrão UTMify (.table thead th): fundo #343d55, 12px, maiúsculas,
+   espaçamento .5px. Fica na camada base: qualquer classe da tela (cor, tamanho) ainda vence. */
+@layer base {
+  thead th,
+  tfoot th {
+    background-color: #343D55;
+    color: #D0D2D6;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+[data-theme="light"] thead th,
+[data-theme="light"] tfoot th { background-color: #E4E6EB; color: #161D31; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInFast {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.animate-fade-in-fast {
+  animation: fadeInFast 0.15s ease forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.25s ease forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.25s ease forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease forwards;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* Card hover: a UTMify não acende o cartão no hover; só a transição suave fica. */
+.card-hover {
+  transition: all 0.2s ease;
+}
+
+/* Badges no padrão UTMify (.badge.badge-light-*): fundo da cor a 12%, sem borda, peso 600. */
+.badge-green {
+  background: rgba(40, 199, 111, 0.12);
+  color: #28C76F;
+}
+.badge-red {
+  background: rgba(234, 84, 85, 0.12);
+  color: #EA5455;
+}
+.badge-yellow {
+  background: rgba(255, 159, 67, 0.12);
+  color: #FF9F43;
+}
+.badge-blue {
+  background: rgba(0, 90, 227, 0.12);
+  color: #4D8EF0;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #E4E6EB, #A1A1AA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+/* Sidebar active indicator */
+.nav-active {
+  background: linear-gradient(118deg, #005AE3, rgba(0, 90, 227, 0.7));
+  color: #FFFFFF;
+  box-shadow: 0 0 10px 1px rgba(0, 90, 227, 0.7);
+}
+
+/* Micro-interactions */
+.interactive {
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.interactive:hover {
+  transform: translateY(-1px);
+}
+.interactive:active {
+  transform: translateY(0) scale(0.98);
+}
+
+
+/* Loading dots */
+@keyframes loading-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+.loading-dot {
+  animation: loading-dot 1.4s ease-in-out infinite;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.16s; }
+.loading-dot:nth-child(3) { animation-delay: 0.32s; }
+
+/* Nav group label */
+.nav-group-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #676D7D;
+  padding: 0 12px;
+  margin-top: 8px;
+  margin-bottom: 2px;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: #334155;
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.theme-toggle[data-active="true"] {
+  background: rgba(228, 230, 235, 0.25);
+  border-color: rgba(228, 230, 235, 0.4);
+}
+.theme-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #94A3B8;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.theme-toggle[data-active="true"] .theme-toggle-knob {
+  transform: translateX(16px);
+  background: #E4E6EB;
+}
+
+/* Page transition */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: pageEnter 0.25s ease forwards;
+}
+
+/* ── Legibilidade (2026-09-21): várias telas usavam texto de 11px para número
+   e explicação juntos. Números continuam grandes (não mexemos no que já é
+   grande); aqui só o texto pequeno de corpo/legenda sobe um pouco. Ficam de
+   fora as etiquetas de tabela mais apertadas (10px), que dependem da largura
+   da coluna. */
+.text-xs { font-size: 0.8125rem; line-height: 1.4; } /* 13px, era 12px (0.75rem) */
+.text-\[11px\] { font-size: 0.75rem !important; line-height: 1.4; } /* 12px, era 11px */
+
+/* ── Modo claro para as cores UTMify (09/11/2026). As telas no padrão UTMify usam hex fixo
+   (título #d0d2d6, texto #b4b7bd, apagado #676d7d, linhas #3b4253/#404656, cabeçalho #343d55)
+   que o bloco do modo claro acima não cobria: no fundo branco o texto sumia. Mesma ideia: grafite. */
+[data-theme="light"] [class~="text-[#d0d2d6]"],
+[data-theme="light"] [class~="text-[#D0D2D6]"] { color: #161D31; }
+[data-theme="light"] [class~="text-[#b4b7bd]"],
+[data-theme="light"] [class~="text-[#B4B7BD]"] { color: #3F3F46; }
+[data-theme="light"] [class~="text-[#676d7d]"],
+[data-theme="light"] [class~="text-[#676D7D]"] { color: #71717A; }
+[data-theme="light"] [class~="text-[#cccccc]"] { color: #3F3F46; }
+[data-theme="light"] [class~="border-[#cccccc]"],
+[data-theme="light"] [class~="border-[#d0d2d6]"],
+[data-theme="light"] [class*="border-[#d0d2d6]/"] { border-color: rgba(24,24,27,0.35); }
+[data-theme="light"] [class~="text-[#FF9F43]"] { color: #B45309; }
+[data-theme="light"] [class~="text-[#EA5455]"] { color: #DC2626; }
+[data-theme="light"] [class~="text-[#00CFE8]"] { color: #0E7490; }
+[data-theme="light"] [class*="border-[#3b4253]"],
+[data-theme="light"] [class*="border-[#404656]"],
+[data-theme="light"] [class*="border-[#676d7d]"],
+[data-theme="light"] [class*="divide-[#3b4253]"] > * { border-color: rgba(0,0,0,0.12); }
+[data-theme="light"] [class~="bg-[#343d55]"],
+[data-theme="light"] [class^="bg-[#343d55]/"],
+[data-theme="light"] [class*=" bg-[#343d55]/"] { background-color: #ECEAE4; }
+[data-theme="light"] [class~="bg-[#161d31]"] { background-color: #F4F4F5; }
+/* hover que clareia para branco (ícones ⋮, fechar, copiar): no claro escurece. */
+[data-theme="light"] [class~="hover:text-white"]:hover,
+[data-theme="light"] [class~="hover:text-[#d0d2d6]"]:hover,
+[data-theme="light"] [class~="hover:text-[#dddddd]"]:hover { color: #161D31; }

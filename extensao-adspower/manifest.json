@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "TrueTrack Conectar",
+  "version": "1.0.3",
+  "description": "Um clique: abre a autorização do Google Ads e conecta a conta deste perfil ao TrueTrack.",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["https://track.seudominio.com/*"],
+  "action": { "default_title": "Conectar esta conta ao TrueTrack" },
+  "background": { "service_worker": "background.js" }
+}

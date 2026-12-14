@@ -1,0 +1,16 @@
+[Unit]
+Description=UPFIY - painel interno (Next.js)
+After=network-online.target
+
+[Service]
+Type=simple
+User=upfiy
+WorkingDirectory=/opt/upfiy/app
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/npm run start -- -H 127.0.0.1 -p 3100
+Restart=on-failure
+RestartSec=5
+MemoryMax=900M
+
+[Install]
+WantedBy=multi-user.target

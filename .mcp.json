@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aidesigner": {
+      "type": "http",
+      "url": "https://api.aidesigner.ai/api/v1/mcp"
+    },
+    "kirvano": {
+      "type": "http",
+      "url": "https://agents.kirvano.com/mcp"
+    }
+  }
+}
